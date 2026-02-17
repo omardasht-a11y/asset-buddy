@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { cn } from "@/lib/utils";
 import {
-  Wrench, LayoutDashboard, Settings, Users, LogOut, Menu, X, ChevronDown
+  Wrench, LayoutDashboard, Settings, Users, LogOut, Menu, X, ChevronDown, Monitor
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -19,6 +19,7 @@ interface NavItem {
 
 const navItems: NavItem[] = [
   { label: "Dashboard", path: "/", icon: LayoutDashboard },
+  { label: "Devices", path: "/devices", icon: Monitor },
   { label: "Users", path: "/users", icon: Users, roles: ["admin"] },
   { label: "Settings", path: "/settings", icon: Settings },
 ];

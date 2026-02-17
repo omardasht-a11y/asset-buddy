@@ -14,6 +14,75 @@ export type Database = {
   }
   public: {
     Tables: {
+      devices: {
+        Row: {
+          asset_tag: string | null
+          category: Database["public"]["Enums"]["device_category"]
+          created_at: string
+          created_by: string | null
+          custom_fields: Json | null
+          department: string | null
+          id: string
+          location: string | null
+          manufacturer: string | null
+          model: string | null
+          name: string
+          notes: string | null
+          purchase_cost: number | null
+          purchase_date: string | null
+          responsible_person: string | null
+          serial_number: string | null
+          status: Database["public"]["Enums"]["device_status"]
+          supplier: string | null
+          updated_at: string
+          warranty_expiration: string | null
+        }
+        Insert: {
+          asset_tag?: string | null
+          category?: Database["public"]["Enums"]["device_category"]
+          created_at?: string
+          created_by?: string | null
+          custom_fields?: Json | null
+          department?: string | null
+          id?: string
+          location?: string | null
+          manufacturer?: string | null
+          model?: string | null
+          name: string
+          notes?: string | null
+          purchase_cost?: number | null
+          purchase_date?: string | null
+          responsible_person?: string | null
+          serial_number?: string | null
+          status?: Database["public"]["Enums"]["device_status"]
+          supplier?: string | null
+          updated_at?: string
+          warranty_expiration?: string | null
+        }
+        Update: {
+          asset_tag?: string | null
+          category?: Database["public"]["Enums"]["device_category"]
+          created_at?: string
+          created_by?: string | null
+          custom_fields?: Json | null
+          department?: string | null
+          id?: string
+          location?: string | null
+          manufacturer?: string | null
+          model?: string | null
+          name?: string
+          notes?: string | null
+          purchase_cost?: number | null
+          purchase_date?: string | null
+          responsible_person?: string | null
+          serial_number?: string | null
+          status?: Database["public"]["Enums"]["device_status"]
+          supplier?: string | null
+          updated_at?: string
+          warranty_expiration?: string | null
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -113,6 +182,26 @@ export type Database = {
     }
     Enums: {
       app_role: "admin" | "technician" | "user"
+      device_category:
+        | "computer"
+        | "printer"
+        | "network"
+        | "server"
+        | "mobile"
+        | "hvac"
+        | "electrical"
+        | "plumbing"
+        | "medical"
+        | "industrial"
+        | "vehicle"
+        | "furniture"
+        | "other"
+      device_status:
+        | "new"
+        | "in_service"
+        | "under_repair"
+        | "out_of_service"
+        | "retired"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -241,6 +330,28 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin", "technician", "user"],
+      device_category: [
+        "computer",
+        "printer",
+        "network",
+        "server",
+        "mobile",
+        "hvac",
+        "electrical",
+        "plumbing",
+        "medical",
+        "industrial",
+        "vehicle",
+        "furniture",
+        "other",
+      ],
+      device_status: [
+        "new",
+        "in_service",
+        "under_repair",
+        "out_of_service",
+        "retired",
+      ],
     },
   },
 } as const

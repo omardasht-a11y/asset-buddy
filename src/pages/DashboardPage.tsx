@@ -1,9 +1,15 @@
 import { useAuth } from "@/contexts/AuthContext";
+import { useDevices } from "@/hooks/useDevices";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { LayoutDashboard, Wrench, Users, AlertCircle } from "lucide-react";
 
 export default function DashboardPage() {
   const { profile, roles } = useAuth();
+  const { data: devices } = useDevices();
+
+  const totalDevices = devices?.length ?? 0;
+  const inService = devices?.filter((d) => d.status === "in_service").length ?? 0;
+  const underRepair = devices?.filter((d) => d.status === "under_repair").length ?? 0;
 
   return (
     <div className="page-container">
@@ -19,8 +25,19 @@ export default function DashboardPage() {
             <Wrench className="w-4 h-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <p className="text-2xl font-bold">0</p>
-            <p className="text-xs text-muted-foreground">No devices yet</p>
+            <p className="text-2xl font-bold">{totalDevices}</p>
+            <p className="text-xs text-muted-foreground">{inService} in service</p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between pb-2">
+            <CardTitle className="text-sm font-medium text-muted-foreground">Under Repair</CardTitle>
+            <AlertCircle className="w-4 h-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <p className="text-2xl font-bold">{underRepair}</p>
+            <p className="text-xs text-muted-foreground">Devices needing attention</p>
           </CardContent>
         </Card>
 
@@ -32,17 +49,6 @@ export default function DashboardPage() {
           <CardContent>
             <p className="text-2xl font-bold">0</p>
             <p className="text-xs text-muted-foreground">No open tickets</p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">Active Users</CardTitle>
-            <Users className="w-4 h-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <p className="text-2xl font-bold">1</p>
-            <p className="text-xs text-muted-foreground">You</p>
           </CardContent>
         </Card>
 
@@ -64,8 +70,8 @@ export default function DashboardPage() {
         </CardHeader>
         <CardContent className="text-sm text-muted-foreground space-y-2">
           <p>✓ Module 1: Core Framework — Active</p>
-          <p className="text-foreground/50">○ Module 2: Device Management — Coming next</p>
-          <p className="text-foreground/50">○ Module 3: Locations — Planned</p>
+          <p>✓ Module 2: Device Management — Active</p>
+          <p className="text-foreground/50">○ Module 3: Locations — Coming next</p>
           <p className="text-foreground/50">○ Module 4: Maintenance Tickets — Planned</p>
         </CardContent>
       </Card>

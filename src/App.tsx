@@ -11,6 +11,9 @@ import ResetPasswordPage from "@/pages/ResetPasswordPage";
 import DashboardPage from "@/pages/DashboardPage";
 import SettingsPage from "@/pages/SettingsPage";
 import UsersPage from "@/pages/UsersPage";
+import DevicesPage from "@/pages/DevicesPage";
+import DeviceFormPage from "@/pages/DeviceFormPage";
+import DeviceDetailPage from "@/pages/DeviceDetailPage";
 import NotFound from "@/pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -37,6 +40,38 @@ const App = () => (
               element={
                 <ProtectedRoute>
                   <AppLayout><DashboardPage /></AppLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/devices"
+              element={
+                <ProtectedRoute>
+                  <AppLayout><DevicesPage /></AppLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/devices/new"
+              element={
+                <ProtectedRoute>
+                  <AppLayout><DeviceFormPage /></AppLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/devices/:id"
+              element={
+                <ProtectedRoute>
+                  <AppLayout><DeviceDetailPage /></AppLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/devices/:id/edit"
+              element={
+                <ProtectedRoute>
+                  <AppLayout><DeviceFormPage /></AppLayout>
                 </ProtectedRoute>
               }
             />

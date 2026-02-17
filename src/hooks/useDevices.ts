@@ -34,8 +34,8 @@ export type DeviceUpdate = Partial<DeviceInsert>;
 
 interface UseDevicesOptions {
   search?: string;
-  status?: DeviceStatus | "";
-  category?: DeviceCategory | "";
+  status?: string;
+  category?: string;
 }
 
 export function useDevices(options: UseDevicesOptions = {}) {
@@ -55,10 +55,10 @@ export function useDevices(options: UseDevicesOptions = {}) {
         );
       }
       if (status) {
-        query = query.eq("status", status);
+        query = query.eq("status", status as DeviceStatus);
       }
       if (category) {
-        query = query.eq("category", category);
+        query = query.eq("category", category as DeviceCategory);
       }
 
       const { data, error } = await query;

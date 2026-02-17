@@ -47,14 +47,14 @@ export default function DevicesPage() {
   const canDelete = hasRole("admin");
 
   const [search, setSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState<DeviceStatus | "">("");
-  const [categoryFilter, setCategoryFilter] = useState<DeviceCategory | "">("");
+  const [statusFilter, setStatusFilter] = useState<string>("all");
+  const [categoryFilter, setCategoryFilter] = useState<string>("all");
   const [deleteId, setDeleteId] = useState<string | null>(null);
 
   const { data: devices, isLoading } = useDevices({
     search,
-    status: statusFilter,
-    category: categoryFilter,
+    status: statusFilter === "all" ? "" : statusFilter,
+    category: categoryFilter === "all" ? "" : categoryFilter,
   });
   const deleteDevice = useDeleteDevice();
 
@@ -94,23 +94,23 @@ export default function DevicesPage() {
                 className="pl-9"
               />
             </div>
-            <Select value={statusFilter} onValueChange={(v) => setStatusFilter(v as DeviceStatus | "")}>
+            <Select value={statusFilter} onValueChange={setStatusFilter}>
               <SelectTrigger className="w-full sm:w-44">
                 <SelectValue placeholder="All Statuses" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">All Statuses</SelectItem>
+                <SelectItem value="all">All Statuses</SelectItem>
                 {Object.entries(DEVICE_STATUS_LABELS).map(([val, label]) => (
                   <SelectItem key={val} value={val}>{label}</SelectItem>
                 ))}
               </SelectContent>
             </Select>
-            <Select value={categoryFilter} onValueChange={(v) => setCategoryFilter(v as DeviceCategory | "")}>
+            <Select value={categoryFilter} onValueChange={setCategoryFilter}>
               <SelectTrigger className="w-full sm:w-44">
                 <SelectValue placeholder="All Categories" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">All Categories</SelectItem>
+                <SelectItem value="all">All Categories</SelectItem>
                 {Object.entries(DEVICE_CATEGORY_LABELS).map(([val, label]) => (
                   <SelectItem key={val} value={val}>{label}</SelectItem>
                 ))}

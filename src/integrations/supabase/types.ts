@@ -14,6 +14,33 @@ export type Database = {
   }
   public: {
     Tables: {
+      departments: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          manager: string | null
+          name: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          manager?: string | null
+          name: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          manager?: string | null
+          name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       devices: {
         Row: {
           asset_tag: string | null
@@ -22,8 +49,10 @@ export type Database = {
           created_by: string | null
           custom_fields: Json | null
           department: string | null
+          department_id: string | null
           id: string
           location: string | null
+          location_id: string | null
           manufacturer: string | null
           model: string | null
           name: string
@@ -44,8 +73,10 @@ export type Database = {
           created_by?: string | null
           custom_fields?: Json | null
           department?: string | null
+          department_id?: string | null
           id?: string
           location?: string | null
+          location_id?: string | null
           manufacturer?: string | null
           model?: string | null
           name: string
@@ -66,8 +97,10 @@ export type Database = {
           created_by?: string | null
           custom_fields?: Json | null
           department?: string | null
+          department_id?: string | null
           id?: string
           location?: string | null
+          location_id?: string | null
           manufacturer?: string | null
           model?: string | null
           name?: string
@@ -81,7 +114,66 @@ export type Database = {
           updated_at?: string
           warranty_expiration?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "devices_department_id_fkey"
+            columns: ["department_id"]
+            isOneToOne: false
+            referencedRelation: "departments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "devices_location_id_fkey"
+            columns: ["location_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      locations: {
+        Row: {
+          address: string | null
+          building: string | null
+          created_at: string
+          description: string | null
+          floor: string | null
+          id: string
+          name: string
+          parent_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          address?: string | null
+          building?: string | null
+          created_at?: string
+          description?: string | null
+          floor?: string | null
+          id?: string
+          name: string
+          parent_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          address?: string | null
+          building?: string | null
+          created_at?: string
+          description?: string | null
+          floor?: string | null
+          id?: string
+          name?: string
+          parent_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "locations_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "locations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       profiles: {
         Row: {

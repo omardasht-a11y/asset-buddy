@@ -7,6 +7,8 @@ import {
   DEVICE_CATEGORY_LABELS,
   DEVICE_STATUS_COLORS,
 } from "@/hooks/useDevices";
+import { useLocations } from "@/hooks/useLocations";
+import { useDepartments } from "@/hooks/useDepartments";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -43,6 +45,15 @@ export default function DeviceDetailPage() {
 
   const { data: device, isLoading } = useDevice(id);
   const deleteDevice = useDeleteDevice();
+  const { data: locationsList } = useLocations();
+  const { data: departmentsList } = useDepartments();
+
+  const locationName = device?.location_id
+    ? locationsList?.find((l) => l.id === device.location_id)?.name || device.location
+    : device?.location;
+  const departmentName = device?.department_id
+    ? departmentsList?.find((d) => d.id === device.department_id)?.name || device.department
+    : device?.department;
 
   const handleDelete = () => {
     if (id) {
@@ -152,8 +163,8 @@ export default function DeviceDetailPage() {
           <CardHeader><CardTitle className="text-base">Organization</CardTitle></CardHeader>
           <CardContent>
             <dl>
-              <DetailRow label="Location" value={device.location} />
-              <DetailRow label="Department" value={device.department} />
+              <DetailRow label="Location" value={locationName} />
+              <DetailRow label="Department" value={departmentName} />
               <DetailRow label="Responsible Person" value={device.responsible_person} />
             </dl>
           </CardContent>

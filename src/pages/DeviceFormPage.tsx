@@ -12,6 +12,8 @@ import {
   DeviceStatus,
   DeviceCategory,
 } from "@/hooks/useDevices";
+import { useLocations } from "@/hooks/useLocations";
+import { useDepartments } from "@/hooks/useDepartments";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -39,6 +41,8 @@ const deviceSchema = z.object({
   supplier: z.string().optional(),
   location: z.string().optional(),
   department: z.string().optional(),
+  location_id: z.string().optional(),
+  department_id: z.string().optional(),
   status: z.string(),
   responsible_person: z.string().optional(),
   notes: z.string().optional(),
@@ -54,6 +58,8 @@ export default function DeviceFormPage() {
   const { data: device, isLoading: loadingDevice } = useDevice(id);
   const createDevice = useCreateDevice();
   const updateDevice = useUpdateDevice();
+  const { data: locationsList } = useLocations();
+  const { data: departmentsList } = useDepartments();
 
   const form = useForm<FormValues>({
     resolver: zodResolver(deviceSchema),
@@ -71,6 +77,8 @@ export default function DeviceFormPage() {
       supplier: "",
       location: "",
       department: "",
+      location_id: "",
+      department_id: "",
       responsible_person: "",
       notes: "",
     },
@@ -92,6 +100,8 @@ export default function DeviceFormPage() {
         supplier: device.supplier || "",
         location: device.location || "",
         department: device.department || "",
+        location_id: (device as any).location_id || "",
+        department_id: (device as any).department_id || "",
         responsible_person: device.responsible_person || "",
         notes: device.notes || "",
       });
@@ -113,6 +123,8 @@ export default function DeviceFormPage() {
       supplier: values.supplier || null,
       location: values.location || null,
       department: values.department || null,
+      location_id: values.location_id || null,
+      department_id: values.department_id || null,
       responsible_person: values.responsible_person || null,
       notes: values.notes || null,
       custom_fields: device?.custom_fields || {},
@@ -227,12 +239,34 @@ export default function DeviceFormPage() {
           <CardHeader><CardTitle className="text-base">Organization</CardTitle></CardHeader>
           <CardContent className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <Label htmlFor="location">Location</Label>
-              <Input id="location" {...form.register("location")} />
+              <Label>Location</Label>
+              <Select
+                value={form.watch("location_id") || "none"}
+                onValueChange={(v) => form.setValue("location_id", v === "none" ? "" : v)}
+              >
+                <SelectTrigger><SelectValue placeholder="Select location" /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="none">None</SelectItem>
+                  {locationsList?.map((l) => (
+                    <SelectItem key={l.id} value={l.id}>{l.name}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
             <div>
-              <Label htmlFor="department">Department</Label>
-              <Input id="department" {...form.register("department")} />
+              <Label>Department</Label>
+              <Select
+                value={form.watch("department_id") || "none"}
+                onValueChange={(v) => form.setValue("department_id", v === "none" ? "" : v)}
+              >
+                <SelectTrigger><SelectValue placeholder="Select department" /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="none">None</SelectItem>
+                  {departmentsList?.map((d) => (
+                    <SelectItem key={d.id} value={d.id}>{d.name}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
             <div className="sm:col-span-2">
               <Label htmlFor="responsible_person">Responsible Person</Label>

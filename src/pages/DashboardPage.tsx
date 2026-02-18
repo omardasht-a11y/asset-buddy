@@ -71,7 +71,7 @@ export default function DashboardPage() {
         <CardContent className="text-sm text-muted-foreground space-y-2">
           <p>✓ Module 1: Core Framework — Active</p>
           <p>✓ Module 2: Device Management — Active</p>
-          <p className="text-foreground/50">○ Module 3: Locations — Coming next</p>
+          <p>✓ Module 3: Locations & Departments — Active</p>
           <p className="text-foreground/50">○ Module 4: Maintenance Tickets — Planned</p>
         </CardContent>
       </Card>

@@ -20,6 +20,8 @@ export interface Device {
   supplier: string | null;
   location: string | null;
   department: string | null;
+  location_id: string | null;
+  department_id: string | null;
   status: DeviceStatus;
   responsible_person: string | null;
   notes: string | null;

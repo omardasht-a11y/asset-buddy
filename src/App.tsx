@@ -16,6 +16,9 @@ import DeviceFormPage from "@/pages/DeviceFormPage";
 import DeviceDetailPage from "@/pages/DeviceDetailPage";
 import LocationsPage from "@/pages/LocationsPage";
 import DepartmentsPage from "@/pages/DepartmentsPage";
+import TicketsPage from "@/pages/TicketsPage";
+import TicketFormPage from "@/pages/TicketFormPage";
+import TicketDetailPage from "@/pages/TicketDetailPage";
 import NotFound from "@/pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -82,6 +85,38 @@ const App = () => (
               element={
                 <ProtectedRoute>
                   <AppLayout><LocationsPage /></AppLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/tickets"
+              element={
+                <ProtectedRoute>
+                  <AppLayout><TicketsPage /></AppLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/tickets/new"
+              element={
+                <ProtectedRoute>
+                  <AppLayout><TicketFormPage /></AppLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/tickets/:id"
+              element={
+                <ProtectedRoute>
+                  <AppLayout><TicketDetailPage /></AppLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/tickets/:id/edit"
+              element={
+                <ProtectedRoute>
+                  <AppLayout><TicketFormPage /></AppLayout>
                 </ProtectedRoute>
               }
             />

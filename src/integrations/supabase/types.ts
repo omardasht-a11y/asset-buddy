@@ -175,6 +175,81 @@ export type Database = {
           },
         ]
       }
+      maintenance_history: {
+        Row: {
+          completed_at: string | null
+          cost: number | null
+          created_at: string
+          description: string | null
+          device_id: string
+          id: string
+          labor_hours: number | null
+          maintenance_type: string
+          notes: string | null
+          parts_used: string | null
+          performed_by: string | null
+          started_at: string | null
+          status: string
+          ticket_id: string | null
+          title: string
+          updated_at: string
+          work_performed: string | null
+        }
+        Insert: {
+          completed_at?: string | null
+          cost?: number | null
+          created_at?: string
+          description?: string | null
+          device_id: string
+          id?: string
+          labor_hours?: number | null
+          maintenance_type: string
+          notes?: string | null
+          parts_used?: string | null
+          performed_by?: string | null
+          started_at?: string | null
+          status?: string
+          ticket_id?: string | null
+          title: string
+          updated_at?: string
+          work_performed?: string | null
+        }
+        Update: {
+          completed_at?: string | null
+          cost?: number | null
+          created_at?: string
+          description?: string | null
+          device_id?: string
+          id?: string
+          labor_hours?: number | null
+          maintenance_type?: string
+          notes?: string | null
+          parts_used?: string | null
+          performed_by?: string | null
+          started_at?: string | null
+          status?: string
+          ticket_id?: string | null
+          title?: string
+          updated_at?: string
+          work_performed?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "maintenance_history_device_id_fkey"
+            columns: ["device_id"]
+            isOneToOne: false
+            referencedRelation: "devices"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "maintenance_history_ticket_id_fkey"
+            columns: ["ticket_id"]
+            isOneToOne: false
+            referencedRelation: "tickets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar_url: string | null

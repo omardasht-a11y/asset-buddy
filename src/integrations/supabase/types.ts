@@ -250,6 +250,80 @@ export type Database = {
           },
         ]
       }
+      preventive_maintenance: {
+        Row: {
+          assigned_to: string | null
+          checklist: Json | null
+          created_at: string
+          created_by: string | null
+          description: string | null
+          device_id: string
+          estimated_cost: number | null
+          estimated_hours: number | null
+          frequency: string
+          id: string
+          interval_value: number
+          is_active: boolean
+          last_performed_date: string | null
+          maintenance_type: string
+          next_due_date: string
+          notes: string | null
+          start_date: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          assigned_to?: string | null
+          checklist?: Json | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          device_id: string
+          estimated_cost?: number | null
+          estimated_hours?: number | null
+          frequency?: string
+          id?: string
+          interval_value?: number
+          is_active?: boolean
+          last_performed_date?: string | null
+          maintenance_type: string
+          next_due_date?: string
+          notes?: string | null
+          start_date?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          assigned_to?: string | null
+          checklist?: Json | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          device_id?: string
+          estimated_cost?: number | null
+          estimated_hours?: number | null
+          frequency?: string
+          id?: string
+          interval_value?: number
+          is_active?: boolean
+          last_performed_date?: string | null
+          maintenance_type?: string
+          next_due_date?: string
+          notes?: string | null
+          start_date?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "preventive_maintenance_device_id_fkey"
+            columns: ["device_id"]
+            isOneToOne: false
+            referencedRelation: "devices"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar_url: string | null

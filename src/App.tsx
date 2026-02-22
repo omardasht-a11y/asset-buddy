@@ -22,6 +22,9 @@ import TicketDetailPage from "@/pages/TicketDetailPage";
 import MaintenanceHistoryPage from "@/pages/MaintenanceHistoryPage";
 import MaintenanceFormPage from "@/pages/MaintenanceFormPage";
 import MaintenanceDetailPage from "@/pages/MaintenanceDetailPage";
+import PreventiveMaintenancePage from "@/pages/PreventiveMaintenancePage";
+import PreventiveMaintenanceFormPage from "@/pages/PreventiveMaintenanceFormPage";
+import PreventiveMaintenanceDetailPage from "@/pages/PreventiveMaintenanceDetailPage";
 import NotFound from "@/pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -152,6 +155,38 @@ const App = () => (
               element={
                 <ProtectedRoute>
                   <AppLayout><MaintenanceFormPage /></AppLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/preventive-maintenance"
+              element={
+                <ProtectedRoute>
+                  <AppLayout><PreventiveMaintenancePage /></AppLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/preventive-maintenance/new"
+              element={
+                <ProtectedRoute>
+                  <AppLayout><PreventiveMaintenanceFormPage /></AppLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/preventive-maintenance/:id"
+              element={
+                <ProtectedRoute>
+                  <AppLayout><PreventiveMaintenanceDetailPage /></AppLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/preventive-maintenance/:id/edit"
+              element={
+                <ProtectedRoute>
+                  <AppLayout><PreventiveMaintenanceFormPage /></AppLayout>
                 </ProtectedRoute>
               }
             />

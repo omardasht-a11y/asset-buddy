@@ -25,13 +25,16 @@ import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { Plus, Search, Trash2, Eye, CalendarClock } from "lucide-react";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Plus, Search, Trash2, Eye, CalendarClock, List, CalendarDays } from "lucide-react";
 import { format, isPast, isToday, addDays } from "date-fns";
+import PMCalendarView from "@/components/pm/PMCalendarView";
 
 export default function PreventiveMaintenancePage() {
   const [search, setSearch] = useState("");
   const [typeFilter, setTypeFilter] = useState("");
   const [activeFilter, setActiveFilter] = useState("");
+  const [view, setView] = useState<"list" | "calendar">("list");
   const { hasRole } = useAuth();
   const canCreate = hasRole("admin") || hasRole("technician");
   const canDelete = hasRole("admin");
@@ -60,44 +63,60 @@ export default function PreventiveMaintenancePage() {
           <CalendarClock className="w-6 h-6 text-primary" />
           <h1 className="text-2xl font-bold">Preventive Maintenance</h1>
         </div>
-        {canCreate && (
-          <Button asChild>
-            <Link to="/preventive-maintenance/new"><Plus className="w-4 h-4 mr-2" /> New Schedule</Link>
-          </Button>
-        )}
+        <div className="flex items-center gap-2">
+          <Tabs value={view} onValueChange={(v) => setView(v as "list" | "calendar")}>
+            <TabsList>
+              <TabsTrigger value="list" className="gap-1.5">
+                <List className="w-3.5 h-3.5" /> List
+              </TabsTrigger>
+              <TabsTrigger value="calendar" className="gap-1.5">
+                <CalendarDays className="w-3.5 h-3.5" /> Calendar
+              </TabsTrigger>
+            </TabsList>
+          </Tabs>
+          {canCreate && (
+            <Button asChild>
+              <Link to="/preventive-maintenance/new"><Plus className="w-4 h-4 mr-2" /> New Schedule</Link>
+            </Button>
+          )}
+        </div>
       </div>
 
-      <div className="flex flex-col sm:flex-row gap-3">
-        <div className="relative flex-1 max-w-sm">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <Input
-            placeholder="Search schedules..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="pl-9"
-          />
+      {view === "list" && (
+        <div className="flex flex-col sm:flex-row gap-3">
+          <div className="relative flex-1 max-w-sm">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <Input
+              placeholder="Search schedules..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="pl-9"
+            />
+          </div>
+          <Select value={typeFilter} onValueChange={(v) => setTypeFilter(v === "all" ? "" : v)}>
+            <SelectTrigger className="w-[160px]"><SelectValue placeholder="All Types" /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Types</SelectItem>
+              {Object.entries(PM_TYPE_LABELS).map(([k, v]) => (
+                <SelectItem key={k} value={k}>{v}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <Select value={activeFilter} onValueChange={(v) => setActiveFilter(v === "all" ? "" : v)}>
+            <SelectTrigger className="w-[140px]"><SelectValue placeholder="All Status" /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All</SelectItem>
+              <SelectItem value="active">Active</SelectItem>
+              <SelectItem value="inactive">Inactive</SelectItem>
+            </SelectContent>
+          </Select>
         </div>
-        <Select value={typeFilter} onValueChange={(v) => setTypeFilter(v === "all" ? "" : v)}>
-          <SelectTrigger className="w-[160px]"><SelectValue placeholder="All Types" /></SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All Types</SelectItem>
-            {Object.entries(PM_TYPE_LABELS).map(([k, v]) => (
-              <SelectItem key={k} value={k}>{v}</SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        <Select value={activeFilter} onValueChange={(v) => setActiveFilter(v === "all" ? "" : v)}>
-          <SelectTrigger className="w-[140px]"><SelectValue placeholder="All Status" /></SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All</SelectItem>
-            <SelectItem value="active">Active</SelectItem>
-            <SelectItem value="inactive">Inactive</SelectItem>
-          </SelectContent>
-        </Select>
-      </div>
+      )}
 
       {isLoading ? (
         <p className="text-muted-foreground">Loading...</p>
+      ) : view === "calendar" ? (
+        <PMCalendarView records={records || []} deviceMap={deviceMap} />
       ) : !records?.length ? (
         <p className="text-muted-foreground">No preventive maintenance schedules found.</p>
       ) : (

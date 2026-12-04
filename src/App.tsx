@@ -25,6 +25,9 @@ import MaintenanceDetailPage from "@/pages/MaintenanceDetailPage";
 import PreventiveMaintenancePage from "@/pages/PreventiveMaintenancePage";
 import PreventiveMaintenanceFormPage from "@/pages/PreventiveMaintenanceFormPage";
 import PreventiveMaintenanceDetailPage from "@/pages/PreventiveMaintenanceDetailPage";
+import SparePartsPage from "@/pages/SparePartsPage";
+import SparePartFormPage from "@/pages/SparePartFormPage";
+import SparePartDetailPage from "@/pages/SparePartDetailPage";
 import NotFound from "@/pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -187,6 +190,38 @@ const App = () => (
               element={
                 <ProtectedRoute>
                   <AppLayout><PreventiveMaintenanceFormPage /></AppLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/spare-parts"
+              element={
+                <ProtectedRoute>
+                  <AppLayout><SparePartsPage /></AppLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/spare-parts/new"
+              element={
+                <ProtectedRoute>
+                  <AppLayout><SparePartFormPage /></AppLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/spare-parts/:id/edit"
+              element={
+                <ProtectedRoute>
+                  <AppLayout><SparePartFormPage /></AppLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/spare-parts/:id"
+              element={
+                <ProtectedRoute>
+                  <AppLayout><SparePartDetailPage /></AppLayout>
                 </ProtectedRoute>
               }
             />

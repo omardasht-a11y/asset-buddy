@@ -366,6 +366,91 @@ export type Database = {
         }
         Relationships: []
       }
+      spare_part_compatibility: {
+        Row: {
+          created_at: string
+          id: string
+          manufacturer: string
+          model: string
+          spare_part_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          manufacturer: string
+          model: string
+          spare_part_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          manufacturer?: string
+          model?: string
+          spare_part_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "spare_part_compatibility_spare_part_id_fkey"
+            columns: ["spare_part_id"]
+            isOneToOne: false
+            referencedRelation: "spare_parts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      spare_parts: {
+        Row: {
+          category: string | null
+          created_at: string
+          created_by: string | null
+          description: string | null
+          id: string
+          manufacturer: string | null
+          minimum_stock: number
+          name: string
+          part_number: string
+          stock_quantity: number
+          supplier: string | null
+          unit_cost: number
+          updated_at: string
+          warranty_expiration: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          category?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          manufacturer?: string | null
+          minimum_stock?: number
+          name: string
+          part_number: string
+          stock_quantity?: number
+          supplier?: string | null
+          unit_cost?: number
+          updated_at?: string
+          warranty_expiration?: string | null
+        }
+        Update: {
+          category?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          manufacturer?: string | null
+          minimum_stock?: number
+          name?: string
+          part_number?: string
+          stock_quantity?: number
+          supplier?: string | null
+          unit_cost?: number
+          updated_at?: string
+          warranty_expiration?: string | null
+        }
+        Relationships: []
+      }
       system_settings: {
         Row: {
           description: string | null
@@ -420,6 +505,55 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "ticket_comments_ticket_id_fkey"
+            columns: ["ticket_id"]
+            isOneToOne: false
+            referencedRelation: "tickets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ticket_part_usage: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          quantity: number
+          spare_part_id: string
+          ticket_id: string
+          unit_cost: number
+          used_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          quantity: number
+          spare_part_id: string
+          ticket_id: string
+          unit_cost?: number
+          used_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          quantity?: number
+          spare_part_id?: string
+          ticket_id?: string
+          unit_cost?: number
+          used_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ticket_part_usage_spare_part_id_fkey"
+            columns: ["spare_part_id"]
+            isOneToOne: false
+            referencedRelation: "spare_parts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ticket_part_usage_ticket_id_fkey"
             columns: ["ticket_id"]
             isOneToOne: false
             referencedRelation: "tickets"

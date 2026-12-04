@@ -1,0 +1,1 @@
+- Keep business modules in dedicated pages and data hooks, and enforce inventory stock changes in the database so concurrent ticket usage cannot oversell parts.
